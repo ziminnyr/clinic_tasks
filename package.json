@@ -1,0 +1,23 @@
+{
+  "name": "note-app",
+  "version": "1.0.0",
+  "description": "Simple NodeJS Application",
+  "main": "index.js",
+  "scripts": {
+    "test": "echo \"Error: no test specified\" && exit 1"
+  },
+  "keywords": [
+    "node",
+    "js"
+  ],
+  "author": "Nikolay Zimin <ziminnyr@mail.ru>",
+  "license": "ISC",
+  "dependencies": {
+    "@types/yargs": "^17.0.33",
+    "bootstrap": "^5.3.7",
+    "chalk": "^4.1.2",
+    "ejs": "^3.1.10",
+    "express": "^5.1.0",
+    "yargs": "^18.0.0"
+  }
+}
