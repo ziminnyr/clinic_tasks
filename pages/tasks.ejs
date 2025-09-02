@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.7/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-LN+7fdVzj6u52u30Kp6M/trliBMCMKTyK833zpbD+pXdCLuTusPj697FH4R/5mcr" crossorigin="anonymous">
+    <title><%= title %></title>
+</head>
+<body>
+
+<%- include('./partials/user-header') %>
+
+<div class="container">
+   <h1><%= title %></h1> 
+   <% if (tasks.length) { %>
+    <table class="table table-striped">
+        <thead>
+        <tr>
+            <th scope="col" class="w-25">Дата отправки</th>
+            <th scope="col" >ФИО</th>
+            <th scope="col" class="w-25">Телефон</th>
+            <th scope="col" class="w-25">Проблема</th>
+        </tr>
+        </thead>
+        <tbody>
+            <% for (let i = 0; i < tasks.length; i++) { %>
+                <tr>
+                    <td><%= new Date(tasks[i].date).toLocaleString() %></td>
+                    <td><%= tasks[i].name %></td>
+                    <td><%= tasks[i].phone %></td>
+                    <td><%= tasks[i].problem %></td>
+                </tr>
+            <% } %>
+        </tbody>
+    </table>
+    <% } else { %>
+        <p>Нет заявок!</p>
+    <% }%>
+
+</div>
+</body>
+</html>

@@ -8,9 +8,22 @@
 </head>
 <body>
 
+<% if (token) { %>    
+    <%- include('./partials/user-header') %>
+<% } else { %>
+    <%- include('./partials/guest-header') %>
+<% } %>
+
+
 <% if (created) { %>
 <div class="alert alert-success">
-    Note has been created!
+    Заявка создана успешно!
+</div>
+<% } %>    
+
+<% if (error) { %>
+<div class="alert alert-danger">
+    Произошла ошибка!
 </div>
 <% } %>    
 
@@ -19,28 +32,15 @@
 
     <form action="/" method="post" class="mb-2">
         <div class="form-group mb-2">
-            <input type="text" class="form-control" name="title" required>
+            <label class="form-label">ФИО</label>
+            <input type="text" class="form-control" name="name" required>
+            <label class="form-label">Номер телефона</label>
+            <input type="text" class="form-control" id="phone" name="phone" placeholder="+7 (___) ___-__-__" title="Формат: +7 (XXX) XXX-XX-XX"  required>
+            <label class="form-label">Опишите вашу проблему</label>
+            <textarea class="form-control" name="problem" rows="3"></textarea>
         </div>
-        <button class="btn btn-primary" type="submit">Create!</button>
+        <button class="btn btn-primary" type="submit">Отправить</button>
     </form>
-
-    <% if (notes.length) { %>
-    <div class="card">
-        <ul class="list-group">
-            <% for (let i = 0; i < notes.length; i++) { %>
-                <li class="list-group-item d-flex justify-content-between align-items-center">
-                    <span><%=  notes[i].title %></span>
-                    <div>
-                        <button class="btn btn-primary" data-type="edit" data-id="<%= notes[i].id %>">Редактировать</button>
-                        <button class="btn btn-danger" data-type="remove" data-id="<%= notes[i].id %>">&times;</button>
-                    </div>
-                </li>
-            <% } %>
-        </ul>
-    </div>
-    <% } else { %>
-        <p>No notes!</p>
-    <% }%>
 </div>
 
 <script src="app.js"></script>

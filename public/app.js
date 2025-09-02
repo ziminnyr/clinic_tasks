@@ -1,31 +1,23 @@
-document.addEventListener("click", (event) => {
-  const id = event.target.dataset.id;
-  if (event.target.dataset.type === "remove") {
-    remove(id).then(() => {
-      event.target.closest("li").remove();
+function validatePhoneInput(event) {
+  const input = event.target;
+  // Разрешаем: цифры, +, -, (, ), пробел
+  const allowedChars = /[0-9+\-()\s]/;
+
+  if (!allowedChars.test(event.key)) {
+    event.preventDefault();
+    return false;
+  }
+}
+
+// Добавляем обработчик события на поле телефона
+document.addEventListener("DOMContentLoaded", function () {
+  const phoneInput = document.getElementById("phone");
+  if (phoneInput) {
+    phoneInput.addEventListener("keypress", validatePhoneInput);
+
+    // Также можно добавить проверку при вставке текста
+    phoneInput.addEventListener("input", function (e) {
+      this.value = this.value.replace(/[^0-9+\-()\s]/g, "");
     });
-  } else if (event.target.dataset.type === "edit") {
-    const li = event.target.closest("li");
-    const span = li.querySelector("span");
-    const newName = prompt("Введите новое наименование", span.textContent);
-    newName
-      ? edit(id, newName).then(() => {
-          span.textContent = newName;
-        })
-      : null;
   }
 });
-
-async function edit(id, newName) {
-  await fetch(`/${id}`, {
-    method: "PUT",
-    headers: {
-      "Content-Type": "application/json",
-    },
-    body: JSON.stringify({ title: newName }),
-  });
-}
-
-async function remove(id) {
-  await fetch(`/${id}`, { method: "DELETE" });
-}
